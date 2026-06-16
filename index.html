@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивная карта России — 89 субъектов</title>
+  <meta name="description" content="Интерактивная карта Российской Федерации со всеми 89 субъектами: подсветка регионов, столицы, федеральные округа, экспорт в PNG." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Боковая панель -->
+    <aside class="sidebar" id="sidebar">
+      <header class="brand">
+        <div class="brand__title">Карта России</div>
+        <div class="brand__subtitle">89 субъектов&nbsp;РФ · интерактивная</div>
+      </header>
+
+      <div class="panel">
+        <label class="field">
+          <span class="field__label">Поиск региона</span>
+          <input id="search" class="input" list="regions-list" placeholder="Напр. Татарстан…" autocomplete="off" />
+          <datalist id="regions-list"></datalist>
+        </label>
+      </div>
+
+      <div class="panel">
+        <div class="panel__title">Отображение</div>
+        <div class="seg" id="mode" role="radiogroup" aria-label="Режим карты">
+          <button class="seg__btn is-active" data-mode="regions" role="radio" aria-checked="true">Регионы</button>
+          <button class="seg__btn" data-mode="outline" role="radio" aria-checked="false">Только контур РФ</button>
+        </div>
+
+        <label class="check"><input type="checkbox" id="t-fd" checked /> <span>Цвет по федеральным округам</span></label>
+        <label class="check"><input type="checkbox" id="t-names" /> <span>Подписи регионов</span></label>
+        <label class="check"><input type="checkbox" id="t-caps" /> <span>Столицы регионов</span></label>
+        <label class="check"><input type="checkbox" id="t-new" /> <span>Выделить регионы 2022 г.</span></label>
+      </div>
+
+      <div class="panel panel--actions">
+        <button class="btn" id="reset">Сбросить вид</button>
+        <button class="btn btn--primary" id="export">Скачать PNG</button>
+      </div>
+
+      <!-- Карточка региона -->
+      <div class="panel info" id="info" hidden>
+        <div class="info__head">
+          <div>
+            <div class="info__name" id="info-name">—</div>
+            <div class="info__type" id="info-type">—</div>
+          </div>
+          <button class="info__close" id="info-close" aria-label="Закрыть">×</button>
+        </div>
+        <dl class="info__grid">
+          <dt>Центр</dt><dd id="info-capital">—</dd>
+          <dt>Федеральный округ</dt><dd id="info-fd">—</dd>
+        </dl>
+        <div class="info__badge" id="info-badge" hidden>Субъект РФ с 2022 года</div>
+      </div>
+
+      <footer class="legend" id="legend"></footer>
+    </aside>
+
+    <!-- Карта -->
+    <main class="map-wrap">
+      <div class="map-status" id="status">Загрузка карты…</div>
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Меню">☰</button>
+      <svg id="map" role="img" aria-label="Карта России"></svg>
+      <div class="tooltip" id="tooltip" hidden></div>
+      <div class="zoom-ctrl">
+        <button id="zoom-in" aria-label="Приблизить">+</button>
+        <button id="zoom-out" aria-label="Отдалить">−</button>
+      </div>
+      <div class="map-credit">Геоданные: OSM/GADM · границы РФ с Крымом и регионами 2022 г.</div>
+    </main>
+  </div>
+
+  <script src="lib/d3.v7.min.js"></script>
+  <script src="lib/topojson-client.min.js"></script>
+  <!-- Данные карты, встроенные как window.RU_TOPO (чтобы сайт открывался и без сервера, двойным кликом). -->
+  <script src="data/regions.topojson.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
